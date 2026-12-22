@@ -777,6 +777,11 @@ apps/game
 
 Backend schema/functions deploy separately through Supabase or the selected authoritative backend pipeline.
 
+Hosting: Vercel no longer serves the game. It is a static site on the Cloudflare Pages project `psyblr-merge`
+(https://psyblr-merge.pages.dev). A deploy poller on the build machine runs `npm run build` and then
+`npx wrangler pages deploy apps/game/dist --project-name psyblr-merge --branch main` whenever `main` moves. The Supabase
+database is unchanged.
+
 ---
 
 # Security and Economy Rule
